@@ -1,0 +1,550 @@
+/* محاسبه درست عرض و پدینگ همه عناصر */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* استایل پایه صفحه و جلوگیری از اسکرول افقی */
+body {
+  margin: 0;
+  padding: 24px 16px;
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* محدود کردن عرض محتوای صفحه و وسط‌چین کردن آن */
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* مخفی کردن بخش‌ها در صورت نیاز */
+.hidden {
+  display: none !important;
+}
+
+/* نمایش درست عددهای منفی و یکاهای انگلیسی داخل متن فارسی */
+.ltr-value {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* پنهان کردن برچسب فرم بدون حذف از صفحه‌خوان */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* چیدمان هدر بالا */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+/* عنوان اصلی سایت */
+.page-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* دکمه تغییر یکای دما */
+.unit-toggle {
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* تغییر رنگ دکمه یکا با موس */
+.unit-toggle:hover {
+  background-color: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+/* باکس سفید دور فرم جستجو */
+.search-section {
+  background-color: #ffffff;
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  margin-bottom: 18px;
+}
+
+/* کنار هم قرار دادن اینپوت و دکمه جستجو */
+.search-form {
+  display: flex;
+  gap: 10px;
+}
+
+/* کادر ورود نام شهر */
+.city-input {
+  flex: 1;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+/* رنگ حاشیه کادر جستجو موقع تایپ */
+.city-input:focus {
+  border-color: #0284c7;
+}
+
+/* دکمه جستجو */
+.search-btn {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  background-color: #0284c7;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+/* حالت موس روی دکمه جستجو */
+.search-btn:hover:not(:disabled) {
+  background-color: #0369a1;
+}
+
+/* ظاهر دکمه وقتی درخواست در حال ارسال است */
+.search-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ردیف شهرهای اخیر زیر فرم */
+.recent-cities-box {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* متن عنوان شهرهای اخیر */
+.recent-label {
+  font-size: 0.9rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* لیست افقی دکمه‌های شهرهای اخیر */
+.recent-cities-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ظاهر هر دکمه شهر اخیر */
+.recent-city-btn {
+  font-family: inherit;
+  font-size: 0.88rem;
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background-color: #f8fafc;
+  color: #1e293b;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* تغییر رنگ دکمه شهر اخیر با موس */
+.recent-city-btn:hover {
+  background-color: #e0f2fe;
+  border-color: #38bdf8;
+}
+
+/* کادر پیام‌ها و خطاهای صفحه */
+.message-box {
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* رنگ قرمز برای پیام‌های خطا */
+.message-error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+/* رنگ زرد برای هشدار داده قدیمی */
+.message-warning {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+/* باکس نمایش نتایج چندتایی جستجو */
+.city-results-section {
+  background-color: #ffffff;
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  margin-bottom: 18px;
+}
+
+/* تیتر بخش‌های داخلی */
+.section-title {
+  margin: 0 0 14px 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* چیدمان عمودی لیست شهرهای پیشنهادی */
+.city-results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* دکمه انتخاب هر شهر در لیست */
+.city-result-btn {
+  width: 100%;
+  text-align: right;
+  font-family: inherit;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  color: #0f172a;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* حالت موس روی ردیف شهر */
+.city-result-btn:hover {
+  background-color: #e0f2fe;
+  border-color: #38bdf8;
+}
+
+/* نام شهر داخل لیست نتایج */
+.city-result-name {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* نام استان و کشور کنار هر شهر */
+.city-result-meta {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* نوار اطلاع‌رسانی خواندن داده از حافظه موقت */
+.cache-notice {
+  background-color: #e0f2fe;
+  color: #075985;
+  border: 1px solid #7dd3fc;
+  padding: 10px 14px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* رنگ نوار بالا وقتی داده قدیمی باشد */
+.cache-notice.is-stale {
+  background-color: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+/* برچسب داده قدیمی */
+.stale-badge {
+  background-color: #d97706;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+/* کارت بزرگ هوای فعلی */
+.current-card {
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* پس‌زمینه کارت در حالت روز */
+.current-card.is-day {
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+  color: #ffffff;
+}
+
+/* پس‌زمینه کارت در حالت شب */
+.current-card.is-night {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #f8fafc;
+}
+
+/* ردیف بالای کارت هوای فعلی */
+.current-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+/* نام شهر در کارت اصلی */
+.current-city-name {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* نام کشور زیر اسم شهر */
+.current-country-name {
+  margin: 4px 0 0 0;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* باکس آیکون و وضعیت هوا در کارت اصلی */
+.current-condition {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.16);
+  padding: 8px 16px;
+  border-radius: 14px;
+}
+
+/* اندازه آیکون وضعیت هوا */
+.current-weather-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+/* توضیح متنی وضعیت هوا */
+.current-weather-desc {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+/* ردیف پایین کارت اصلی شامل دما و جزییات */
+.current-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* عدد بزرگ دمای فعلی */
+.temp-large {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* دمای احساسی زیر دمای اصلی */
+.apparent-temp {
+  margin: 8px 0 0 0;
+  font-size: 1rem;
+  opacity: 0.92;
+}
+
+/* کنار هم قرار دادن رطوبت و سرعت باد */
+.current-metrics {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* باکس کوچک برای رطوبت یا باد */
+.metric-item {
+  background-color: rgba(255, 255, 255, 0.16);
+  padding: 12px 18px;
+  border-radius: 14px;
+  min-width: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* عنوان رطوبت و باد */
+.metric-label {
+  font-size: 0.85rem;
+  opacity: 0.88;
+}
+
+/* مقدار عددی رطوبت و باد */
+.metric-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* گرید هفت ستونه برای کارت‌های پیش‌بینی در صفحه پهن */
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* ظاهر هر کارت کوچک پیش‌بینی روزانه */
+.forecast-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 16px 10px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+/* نام روز هفته در کارت پیش‌بینی */
+.forecast-day {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+
+/* آیکون هوا در کارت پیش‌بینی */
+.forecast-icon {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+/* توضیح کوتاه وضعیت روز */
+.forecast-desc {
+  font-size: 0.82rem;
+  color: #475569;
+  min-height: 1.4em;
+}
+
+/* بخش بیشترین و کمترین دما */
+.forecast-temps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.9rem;
+}
+
+/* رنگ بیشینه دما */
+.forecast-temp-max {
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+/* رنگ کمینه دما */
+.forecast-temp-min {
+  color: #0369a1;
+  font-weight: 500;
+}
+
+/* برچسب احتمال بارش */
+.forecast-precip {
+  font-size: 0.84rem;
+  color: #334155;
+  background-color: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* چیدمان موبایل برای عرض کمتر از ۶۰۰ پیکسل */
+@media (max-width: 600px) {
+  /* کم کردن حاشیه صفحه در موبایل */
+  body {
+    padding: 16px 12px;
+  }
+
+  /* زیر هم افتادن کادر جستجو و دکمه */
+  .search-form {
+    flex-direction: column;
+  }
+
+  /* پدینگ کمتر برای کارت اصلی در موبایل */
+  .current-card {
+    padding: 20px;
+  }
+
+  /* کوچک‌تر کردن فونت دما */
+  .temp-large {
+    font-size: 2.5rem;
+  }
+
+  /* تمام‌عرض کردن باکس رطوبت و باد */
+  .current-metrics {
+    width: 100%;
+  }
+
+  /* تقسیم مساوی عرض بین رطوبت و باد */
+  .metric-item {
+    flex: 1;
+    min-width: 110px;
+  }
+
+  /* تک‌ستونه کردن کارت‌های پیش‌بینی */
+  .forecast-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ردیفی کردن محتوای هر کارت پیش‌بینی در حالت موبایل با قابلیت شکستن خط */
+  .forecast-card {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    text-align: right;
+    padding: 14px 16px;
+    gap: 8px 12px;
+  }
+
+  /* تراز کردن دماها سمت چپ کارت در موبایل */
+  .forecast-temps {
+    align-items: flex-end;
+  }
+}

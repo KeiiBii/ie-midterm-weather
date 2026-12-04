@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هوای شهر من</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- هدر صفحه -->
+    <header class="page-header">
+      <h1 class="page-title">هوای شهر من</h1>
+      <button type="button" id="unit-toggle" class="unit-toggle">
+        تغییر یکا به فارنهایت
+      </button>
+    </header>
+
+    <!-- فرم جستجو و شهرهای اخیر -->
+    <section class="search-section">
+      <form id="search-form" class="search-form" novalidate>
+        <label for="city-input" class="visually-hidden">نام شهر</label>
+        <input
+          type="text"
+          id="city-input"
+          class="city-input"
+          placeholder="نام شهر را وارد کنید (مثلاً تبریز یا Tabriz)"
+          autocomplete="off"
+        >
+        <button type="submit" id="search-btn" class="search-btn">جستجو</button>
+      </form>
+
+      <div id="recent-cities-box" class="recent-cities-box hidden">
+        <span class="recent-label">شهرهای اخیر:</span>
+        <div id="recent-cities-list" class="recent-cities-list"></div>
+      </div>
+    </section>
+
+    <!-- محل نمایش خطاها و پیام‌ها -->
+    <div id="message-box" class="message-box hidden" role="alert"></div>
+
+    <!-- لیست نتایج برای انتخاب شهر -->
+    <section id="city-results-section" class="city-results-section hidden">
+      <h2 class="section-title">شهر مورد نظر را انتخاب کنید:</h2>
+      <ul id="city-results-list" class="city-results-list"></ul>
+    </section>
+
+    <!-- بخش اصلی وضعیت هوا -->
+    <main id="weather-section" class="weather-section hidden">
+      <div id="cache-notice" class="cache-notice hidden"></div>
+
+      <!-- کارت هوای فعلی -->
+      <section id="current-card" class="current-card">
+        <div class="current-header">
+          <div>
+            <h2 id="current-city-name" class="current-city-name"></h2>
+            <p id="current-country-name" class="current-country-name"></p>
+          </div>
+          <div class="current-condition">
+            <span id="current-weather-icon" class="current-weather-icon" aria-hidden="true"></span>
+            <span id="current-weather-desc" class="current-weather-desc"></span>
+          </div>
+        </div>
+
+        <div class="current-body">
+          <div class="current-main-temp">
+            <span id="current-temp" class="temp-large ltr-value"></span>
+            <p class="apparent-temp">
+              دمای احساسی:
+              <span id="current-apparent-temp" class="ltr-value"></span>
+            </p>
+          </div>
+
+          <div class="current-metrics">
+            <div class="metric-item">
+              <span class="metric-label">رطوبت</span>
+              <span id="current-humidity" class="metric-value ltr-value"></span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">سرعت باد</span>
+              <span id="current-wind" class="metric-value ltr-value"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- پیش‌بینی هفت روز آینده -->
+      <section class="forecast-section">
+        <h2 class="section-title">پیش‌بینی هفت روز آینده</h2>
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
